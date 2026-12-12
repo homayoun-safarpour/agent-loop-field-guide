@@ -1,13 +1,12 @@
 # loop-contract
 
-**An agent loop that stops only when the model feels done can run up costs or ship broken work, because nothing outside the model checks the result.**
+Before you let an agent work unattended, write down who can stop it.
+
+Start with the [blank contract](templates/LOOP_CONTRACT.md) or read a [filled example](templates/sample_filled.md). Five decisions cover the goal, the verifier, when to stop, where to keep state and which actions need a person.
+
+The checker below catches missing sections in an incomplete plan. You still need to decide whether the answers make sense.
 
 [![CI](https://github.com/homayoun-safarpour/agent-loop-field-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/agent-loop-field-guide/actions/workflows/ci.yml)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-Agent reliability: a five-decision Loop Contract to fill before you automate an agent loop, with a section checker (exit 0 or 2).
-
-loop-contract is a field guide, a blank contract and a small checker for anyone about to run an AI agent in a loop, such as a `/loop`, a cron job or an autonomous coding agent. We built it because a loop that stops only when the model feels done can waste money or ship broken work, and the sources in the guide agree that done must be a check a machine can run. Given a contract file, `check_contract.py` looks for the five decision headings with an answer under each, and returns exit 0 when all are present and filled, or exit 2 with the missing or empty ones, so that a CI job can stop before the loop starts.
 
 ```bash
 git clone https://github.com/homayoun-safarpour/agent-loop-field-guide
@@ -22,11 +21,11 @@ FAIL: missing headings:
   - ## 5. Irreversible
 ```
 
-That command exits 2. The blank `templates/LOOP_CONTRACT.md` exits 2 as well, with all five sections listed as empty, until you fill it. There is nothing to pip install, because the checker uses only the Python standard library.
+That command exits 2. The blank `templates/LOOP_CONTRACT.md` exits 2 as well, with all five sections listed as empty, until you fill it. The checker uses only the Python standard library. You can skip `pip install`.
 
 ![agent-loop-field-guide: loop contract is checked by five decision headings; the result is FAIL with exit 2](docs/readme-flow.svg)
 
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
+[How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
 ## What each result means
 
@@ -87,7 +86,7 @@ The five decisions:
 | [scripts/check_contract.py](scripts/check_contract.py) | The section checker (exit 0, 2 or 1) |
 | [examples/incomplete_contract.md](examples/incomplete_contract.md) | A contract with four headings missing, which exits 2 |
 
-Interview pack: [docs/INTERVIEW.md](docs/INTERVIEW.md), five points tied to commands. The limits of each claim are in [docs/RELIABILITY_CARD.md](docs/RELIABILITY_CARD.md).
+[Five questions about the contract](docs/INTERVIEW.md). The limits of each claim are in [docs/RELIABILITY_CARD.md](docs/RELIABILITY_CARD.md).
 
 ## Limits
 
